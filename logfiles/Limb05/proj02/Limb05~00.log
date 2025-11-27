@@ -59,5 +59,6 @@ Study Date and Time=28 Sep 2023  22h:35m:23s
 Estimated Scan duration=10h:1m:3s
 Scan duration=4h:12m:25s
 Maximum vertical TS=5.0
+Maximum Horizontal TS=0.0
 [Reconstruction]
 Pseudo-parallel projection calculated=1
