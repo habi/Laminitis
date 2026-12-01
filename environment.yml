@@ -1,21 +1,52 @@
+# Environment for the Laminitis notebooks
+# Create with: conda env create -f environment.yml
+# The exact versions of a working install are recorded in environment.lock.yml
 name: laminitis
 channels:
   - conda-forge
+  - nodefaults
 dependencies:
+  - python=3.12
+  # Jupyter
   - jupyterlab
+  - ipykernel<7  # ipykernel 7 changed the Qt event loop integration, napari viewers don't work from notebooks
   - ipywidgets
+  # Data handling and processing
   - numpy<2
-  - dask-labextension  
   - dask
-  - dask-image  
+  - distributed
+  - dask-image
+  - dask-labextension
+  - zarr>=3
+  - numcodecs
   - imageio
-  - zarr
-  - numcodecs  
   - pandas
+  - openpyxl
+  - scipy
+  - scikit-image
+  - skan
+  - nibabel
+  # Plotting
   - matplotlib
   - matplotlib-scalebar
   - seaborn
   - tqdm
-  - openpyxl  
-  - skan
-  - napari
+  # Viewing
+  - napari=0.5.5
+  - pyqt
+  - pip
+  - pip:
+      # Repeat the pins from above, so that pip fails instead of silently upgrading what conda installed
+      - numpy<2
+      - napari==0.5.5
+      # Segmentation (PyTorch wheels from PyPI come with CUDA 12.8)
+      - torch==2.8.*  # nnInteractive needs torch < 2.9
+      - nnunetv2==2.6.4
+      - nninteractive==1.1.3
+      - napari-nninteractive==1.0.6
+      # Plugins of napari-nninteractive, pinned to the versions which work with napari 0.5.5 and numpy<2
+      # (napari-nifti>=1.0 needs napari>=0.6 and numpy>=2)
+      - napari-nifti==0.0.17
+      - medvol==0.0.20
+      - napari-toolkit==0.0.9
+      - ortho-view-napari
